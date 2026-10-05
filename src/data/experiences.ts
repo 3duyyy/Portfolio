@@ -2,27 +2,40 @@ import type { Experience } from "@/types"
 
 export const experiences: Experience[] = [
   {
-    id: "vnpt",
+    id: "metasol",
+    role: "Frontend Developer",
+    company: "Metasol",
+    period: "12/2024 — 03/2025",
+    highlights: [
+      "Developed and maintained React.js web applications for multiple outsourcing projects based on client requirements.",
+      "Built responsive, reusable UI components and integrated RESTful APIs with backend services.",
+      "Contributed to the company's internal HRM system, implementing business features and improving existing modules.",
+      "Collaborated with backend developers, designers, and team members to ensure code quality and timely delivery.",
+    ],
+  },
+  {
+    id: "amazinpro",
+    role: "Frontend Developer",
+    company: "AmazinPro",
+    period: "03/2025 — 12/2025",
+    highlights: [
+      "Developed and enhanced production web applications using React.js, Next.js, and TypeScript.",
+      "Implemented responsive interfaces from UI designs and optimized frontend behavior across different screen sizes and browsers.",
+      "Managed application state and frontend business logic using Redux/Redux Toolkit, integrating RESTful APIs with backend services.",
+      "Maintained existing codebases, investigated production issues, fixed bugs, and improved frontend performance and maintainability.",
+    ],
+  },
+  {
+    id: "vnpt-it",
     role: "Frontend Developer",
     company: "VNPT-IT",
-    period: "01/2026 — Hiện tại",
-    description:
-      "Phát triển các sản phẩm web nội bộ với VueJS và Micro-Frontend Architecture. Tập trung vào hiệu năng, kiến trúc module hoá và trải nghiệm người dùng.",
-  },
-  {
-    id: "xpro",
-    role: "FullStack Developer",
-    company: "XPro Group",
-    period: "06/2025 — 01/2026",
-    description:
-      "Xây dựng web app & API cho các sản phẩm của công ty với stack Next.js, Node.js, Express, MySQL. Tham gia thiết kế DB, viết REST API và phát triển UI.",
-  },
-  {
-    id: "haui",
-    role: "Sinh viên Công nghệ Thông tin",
-    company: "Đại học Công nghiệp Hà Nội (HaUI)",
-    period: "2021 — 2026",
-    description:
-      "Chuyên ngành Công nghệ thông tin - Tốt nghiệp bằng giỏi với GPA: 3.25. Đồ án tốt nghiệp: Sport Booker — hệ thống đặt sân tích hợp AI Chatbot.",
+    period: "01/2026 — Now",
+    highlights: [
+      "Developed and maintained internal enterprise web applications using Vue.js and React.js.",
+      "Built reusable UI components and integrated RESTful APIs with backend services.",
+      "Contributed to a Micro Frontend architecture using Single-SPA, supporting independent development and deployment of frontend modules.",
+      "Developed complex business interfaces including data tables, filters, forms, and management screens for internal enterprise applications.",
+      "Participated in code reviews, testing, bug fixing, and production deployments to maintain application quality and stability.",
+    ],
   },
 ]

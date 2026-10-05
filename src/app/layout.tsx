@@ -4,6 +4,7 @@ import "./globals.css"
 import Navbar from "@/components/ui/Navbar"
 import Footer from "@/components/ui/Footer"
 import MotionProvider from "@/components/animations/MotionProvider"
+import AmbientEffects from "@/components/animations/AmbientEffects"
 
 const inter = Inter({
   variable: "--font-inter",
@@ -46,6 +47,7 @@ export default function RootLayout({
         </div>
 
         <MotionProvider>
+          <AmbientEffects />
           <a href="#main-content" className="skip-link">
             Bỏ qua điều hướng
           </a>

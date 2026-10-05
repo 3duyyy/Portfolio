@@ -17,7 +17,7 @@ export default function ExperienceSection() {
       <div className="container mx-auto px-6 lg:px-12">
         <FadeIn>
           <p className="text-sm tracking-[0.3em] text-sky-400 uppercase">Timeline</p>
-          <h2 className="mt-3 text-3xl font-bold sm:text-5xl">Kinh nghiệm & học tập</h2>
+          <h2 className="mt-3 text-3xl font-bold sm:text-5xl">Kinh nghiệm làm việc</h2>
         </FadeIn>
         <div ref={timeline} className="relative mt-14 ml-3 border-l border-white/10 pl-8 sm:ml-6 sm:pl-12">
           <m.div
@@ -49,7 +49,13 @@ function ExperienceItem({ experience }: { experience: Experience }) {
         <p className="text-xs tracking-widest text-sky-400 uppercase">{experience.period}</p>
         <h3 className="mt-2 text-xl font-semibold text-zinc-100">{experience.role}</h3>
         <p className="timeline-company mt-1 text-sm font-medium text-zinc-400">{experience.company}</p>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400">{experience.description}</p>
+        <ul className="mt-4 max-w-3xl space-y-2 text-sm leading-relaxed text-zinc-400">
+          {experience.highlights.map((highlight) => (
+            <li key={highlight} className="relative pl-4 before:absolute before:left-0 before:text-sky-400 before:content-['•']">
+              {highlight}
+            </li>
+          ))}
+        </ul>
       </FadeIn>
     </div>
   )
