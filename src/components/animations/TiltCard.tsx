@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils"
 
 export default function TiltCard({ children, className }: { children: ReactNode; className?: string }) {
   const { ref, x, y, events, canHover } = usePointerMotion<HTMLElement>()
-  const rotateX = useTransform(y, (value) => value * -5)
-  const rotateY = useTransform(x, (value) => value * 5)
+  const rotateX = useTransform(y, (value) => value * -9)
+  const rotateY = useTransform(x, (value) => value * 11)
   const glowX = useTransform(x, (value) => (value + 0.5) * 100)
   const glowY = useTransform(y, (value) => (value + 0.5) * 100)
   const imageX = useTransform(x, (value) => `${value * -10}px`)

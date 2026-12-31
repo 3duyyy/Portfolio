@@ -1,11 +1,14 @@
+import type { IconType } from "react-icons"
+
 export interface Project {
   id: string
   title: string
   subtitle: string
   description: string
   stack: string[]
+  model?: "pitch" | "chart" | "board"
   image?: string
-  demo: string
+  demo?: string
   github: string
   highlight?: boolean
 }
@@ -20,6 +23,6 @@ export interface Experience {
 
 export interface Skill {
   name: string
-  icon: string // react-icons key
+  icon: IconType
   color: string
 }

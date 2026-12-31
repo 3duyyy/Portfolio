@@ -20,10 +20,26 @@ for (const width of [360, 390, 768, 1024, 1440, 1920]) {
       await assertNoOverflow(page)
     }
     await expect(page.locator("#projects article")).toHaveCount(3)
-    await expect(page.locator("#skills .skill-card")).toHaveCount(16)
+    await expect(page.locator("#skills .skill-card")).toHaveCount(32)
+    await expect(page.locator("#skills .skill-icon")).toHaveCount(32)
     expect(errors).toEqual([])
   })
 }
+
+test("the current fullstack role and Java stack are consistent across the portfolio", async ({ page }) => {
+  await page.goto("/")
+  await expect(page).toHaveTitle(/Fullstack Developer tại VNPT-IT/)
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", /Java, Spring Boot/)
+  await expect(page.locator("#hero .hero-role")).toHaveText("Fullstack Developer")
+  await expect(page.locator("#about")).toContainText("Fullstack Developer tại VNPT-IT")
+  const job = page.locator("#experience .timeline-item").first()
+  await expect(job.locator("h3")).toHaveText("Fullstack Developer")
+  await expect(job.locator(".timeline-company")).toHaveText("VNPT-IT")
+  await expect(job).toContainText("Spring Boot")
+  for (const skill of ["Java", "Spring Boot", "Spring Data JPA", "Spring Security", "Vue 3", "Node.js"]) {
+    await expect(page.locator("#skills").getByText(skill, { exact: true })).toHaveCount(1)
+  }
+})
 
 test("mobile menu supports keyboard, Escape and section navigation", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
@@ -126,6 +142,55 @@ test("low capability devices retain the static hero", async ({ page }) => {
   await expect(page.locator(".orb-fallback")).toBeVisible()
   await page.waitForTimeout(2000)
   await expect(page.locator("canvas")).toHaveCount(0)
+})
+
+test("the robot is still visible after pausing and rotating the screen", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "hardwareConcurrency", { get: () => 8 })
+    Object.defineProperty(navigator, "deviceMemory", { get: () => 8 })
+  })
+  await page.goto("/")
+  const wave = page.getByRole("button", { name: "Chào robot" })
+  await wave.click()
+  await page.getByRole("button", { name: "Tạm dừng chuyển động" }).click()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(page.locator(".orb-fallback")).toBeVisible()
+  await expect(page.locator("canvas")).toBeHidden()
+  await expect(wave).toBeHidden()
+  await expect(page.getByRole("button", { name: "Bật chuyển động" })).toBeInViewport({ ratio: 1 })
+  await page.getByRole("button", { name: "Bật chuyển động" }).click()
+  await expect(wave).toBeVisible()
+  await expect(page.locator("canvas")).toBeVisible()
+})
+
+test("browsers that reject WebGL get the rendered robot without an exception", async ({ page }) => {
+  const errors: string[] = []
+  page.on("pageerror", (error) => errors.push(error.message))
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "hardwareConcurrency", { get: () => 8 })
+    Object.defineProperty(navigator, "deviceMemory", { get: () => 8 })
+    const original = HTMLCanvasElement.prototype.getContext
+    Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
+      value(this: HTMLCanvasElement, kind: string, options: unknown) {
+        if (kind === "webgl2") {
+          document.documentElement.dataset.webglRejected = "true"
+          return null
+        }
+        return Reflect.apply(original, this, [kind, options])
+      },
+    })
+  })
+  await page.goto("/")
+  await expect(page.locator("html")).toHaveAttribute("data-webgl-rejected", "true")
+  const poster = page.locator(".orb-fallback")
+  await expect(poster).toBeVisible()
+  await poster.evaluate(async (node) => {
+    const image = new Image()
+    image.src = getComputedStyle(node).backgroundImage.slice(5, -2)
+    await image.decode()
+  })
+  await expect(page.locator("canvas")).toHaveCount(0)
+  expect(errors).toEqual([])
 })
 
 test("server-rendered content remains readable without JavaScript", async ({ browser }) => {
