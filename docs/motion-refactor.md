@@ -1,5 +1,15 @@
 # Motion & 3D refactor
 
+## Giao diện phi hành gia
+
+- `HeroVisual` ghép các quỹ đạo, biểu tượng công nghệ và bệ sáng bằng CSS với một canvas WebGL. `HeroScene` chỉ tải khi vùng này sắp hiển thị, thiết bị đủ tài nguyên và cho phép tạo WebGL 2.
+- `FloatingObject` điều khiển các khớp, hướng nhìn, chớp mắt và động tác vẫy tay. `Shell` tạo hình khối và dùng shader để mô phỏng ánh sáng trên bộ đồ và mặt kính. Số 7 trên ngực được dựng bằng hai khối sáng.
+- `public/robot.webp` là ảnh kết xuất nền trong suốt của robot. Trang dùng ảnh này khi đang tải, khi tạm dừng, khi bật chế độ giảm chuyển động, khi mất WebGL hoặc khi JavaScript bị tắt. Nếu thay đổi mô hình, cần cập nhật ảnh tương ứng.
+- Laptop, các phím công nghệ, hành tinh và mô hình dự án dùng CSS. Hiệu ứng gõ chữ hiển thị trên màn hình laptop ở phần giới thiệu.
+- Để kiểm thử, chạy `npm run typecheck`, `npm run lint`, `npm run build` và `npm run test:motion`. Bộ kiểm thử có thêm hai trường hợp trình duyệt từ chối WebGL và đổi kích thước màn hình khi đã tạm dừng.
+
+Các ghi chú và số đo dưới đây mô tả phiên bản vòng tròn 3D trước khi chuyển sang robot.
+
 ## Phân tích codebase ban đầu
 
 - Next.js 16.2.6 App Router, React 19.2.4, TypeScript strict.

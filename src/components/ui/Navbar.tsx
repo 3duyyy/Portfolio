@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react"
 import { m } from "framer-motion"
 import Link from "next/link"
+import { FiArrowUpRight } from "react-icons/fi"
 import { cn } from "@/lib/utils"
 import { profile } from "@/data/profile"
 import { useActiveSection } from "@/hooks/useActiveSection"
@@ -10,12 +11,15 @@ import { useMotionPreferences } from "@/components/animations/MotionProvider"
 import { duration, ease } from "@/components/animations/tokens"
 
 const NAV_ITEMS = [
+  { href: "#hero", label: "Home" },
   { href: "#about", label: "About" },
   { href: "#skills", label: "Skills" },
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
-  { href: "#contact", label: "Contact" },
 ]
+
+const contact = { href: "#contact", label: "Contact" }
+const [brand, ...suffix] = profile.shortName.split("_")
 
 export default function Navbar() {
   const { active, scrolled } = useActiveSection()
@@ -63,31 +67,37 @@ export default function Navbar() {
       }}
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
-        scrolled || open ? "border-white/10 bg-zinc-950/80 backdrop-blur-md" : "border-transparent bg-transparent",
+        scrolled || open ? "border-white/10 bg-[#040a1be8] backdrop-blur-xl" : "border-transparent bg-transparent",
       )}
     >
       <nav
         aria-label="Điều hướng chính"
-        className="container mx-auto flex h-16 items-center justify-between px-6 lg:px-12"
+        className="page-width flex h-17 items-center justify-between md:h-21 lg:h-24"
       >
-        <Link href="#hero" onClick={() => setOpen(false)} className="text-lg font-bold tracking-tight text-zinc-100">
-          <span className="text-sky-400">{"<"}</span>
-          {profile.shortName}
-          <span className="text-sky-400">{" />"}</span>
+        <Link href="#hero" onClick={() => setOpen(false)} className="brand">
+          <span aria-hidden />
+          {brand}{suffix.length > 0 && <span>_{suffix.join("_")}</span>}
         </Link>
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-[clamp(1.1rem,2.55vw,2.75rem)] md:flex">
           {NAV_ITEMS.map((item) => (
             <li key={item.href}>
               <a
                 href={item.href}
                 aria-current={active === item.href.slice(1) ? "location" : undefined}
-                className="nav-link relative block py-2 text-[15px] font-medium text-zinc-400 transition-colors hover:text-sky-400"
+                className="nav-link relative block py-2 text-sm font-medium text-[#b4bfd6] transition-colors hover:text-white lg:text-[15px]"
               >
                 {item.label}
               </a>
             </li>
           ))}
         </ul>
+        <a
+          href={contact.href}
+          aria-current={active === "contact" ? "location" : undefined}
+          className="nav-contact group hidden md:inline-flex"
+        >
+          {contact.label} <FiArrowUpRight className="action-icon" size={18} />
+        </a>
         <button
           ref={toggle}
           type="button"
@@ -117,8 +127,8 @@ export default function Navbar() {
         transition={{ duration: canAnimate ? duration.short : 0, ease }}
         className="overflow-hidden md:hidden"
       >
-        <ul className="mobile-nav-list flex flex-col gap-2 border-t border-white/10 bg-zinc-950/95 px-6 py-4">
-          {NAV_ITEMS.map((item) => (
+        <ul className="mobile-nav-list flex flex-col gap-1 border-t border-white/10 bg-[#040a1b] px-6 py-4">
+          {[...NAV_ITEMS, contact].map((item) => (
             <li key={item.href}>
               <a
                 href={item.href}

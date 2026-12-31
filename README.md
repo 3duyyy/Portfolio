@@ -31,7 +31,7 @@ src/
 ├── app/                 # App Router (layout, page, globals.css)
 ├── components/
 │   ├── animations/      # MotionProvider, reveal, parallax, tilt, magnetic
-│   ├── three/           # HeroVisual, HeroScene, FloatingObject, SceneLights
+│   ├── three/           # Robot WebGL, laptop và mô hình dự án CSS 3D
 │   ├── sections/        # Hero, About, Experience, Skills, Projects, Contact
 │   └── ui/              # Button, Card, Input, Navbar, Footer
 ├── data/                # Dữ liệu tĩnh: profile, experiences, skills, projects
@@ -47,11 +47,13 @@ Toàn bộ nội dung hiển thị (tên, role, kinh nghiệm, skill, project, l
 - `data/profile.ts` — thông tin cá nhân + link Gmail / Facebook / Zalo / Telegram.
 - `data/experiences.ts` — danh sách kinh nghiệm làm việc.
 - `data/skills.ts` — tech stack hiển thị ở section Skills.
-- `data/projects.ts` — danh sách dự án nổi bật.
+- `data/projects.ts` — danh sách dự án nổi bật. Chọn mô hình bằng `model` (`pitch`, `chart`, `board`) hoặc cung cấp `image` để dùng ảnh riêng. Chỉ thêm `demo` khi có URL thật.
 
 ## Motion & 3D
 
-Xem [phân tích, kiến trúc motion và cách kiểm thử](docs/motion-refactor.md). Nút tạm dừng chuyển động nằm ở góc trên phải card số 7; website cũng tự theo thiết lập reduced motion của hệ điều hành.
+Robot trên trang đầu nhìn theo con trỏ. Nhấn vào robot để robot vẫy tay. Nút ở góc dưới bên phải phần mở đầu tạm dừng hoặc bật lại chuyển động. Website cũng tự theo thiết lập giảm chuyển động của hệ điều hành.
+
+Xem [cách dựng cảnh và kiểm thử](docs/motion-refactor.md).
 
 ## Deploy
 

@@ -1,17 +1,17 @@
 import type { Experience } from "@/types"
+import { currentJob } from "./profile"
 
 export const experiences: Experience[] = [
   {
     id: "vnpt",
-    role: "Frontend Developer",
-    company: "VNPT-IT",
+    ...currentJob,
     period: "01/2026 — Hiện tại",
     description:
-      "Phát triển các sản phẩm web nội bộ với VueJS và Micro-Frontend Architecture. Tập trung vào hiệu năng, kiến trúc module hoá và trải nghiệm người dùng.",
+      "Mình bắt đầu với việc phát triển giao diện ứng dụng nội bộ bằng Vue 3 theo kiến trúc micro-frontend. Hiện mình phụ trách thêm phần backend, xây dựng REST API bằng Java với Spring Boot.",
   },
   {
     id: "xpro",
-    role: "FullStack Developer",
+    role: "Fullstack Developer",
     company: "XPro Group",
     period: "06/2025 — 01/2026",
     description:

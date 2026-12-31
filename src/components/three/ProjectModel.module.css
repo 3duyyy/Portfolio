@@ -1,0 +1,162 @@
+.stage {
+  aspect-ratio: 1.83;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 21px 21px 0 0;
+  border-bottom: 1px solid var(--line);
+  background: radial-gradient(ellipse at center, var(--glow), transparent 82%), url("/stars.svg") 40% 50% / 160%, #080e23;
+}
+.stage > div {
+  position: relative;
+  height: 100%;
+  perspective: 138cqw;
+}
+.stage[data-model="pitch"] { --glow: #04766594; }
+.stage[data-model="chart"] { --glow: #3143c7b0; }
+.stage[data-model="board"] { --glow: #762bd887; }
+.pitch {
+  position: absolute;
+  inset: 12% 18% 11%;
+  transform: rotateX(58deg) rotateZ(-30deg);
+  border: 1cqw solid #74ffe0;
+  border-radius: 4cqw;
+  background: repeating-linear-gradient(90deg, #ffffff10 0 10%, transparent 10% 20%),
+              linear-gradient(125deg, #1eb69f, #047262);
+  box-shadow: inset 0 0 3cqw #76ffd8c7, 0 1cqw #10ba9e, 0 2cqw #128d79, 0 3cqw #126659,
+              0 4cqw #064045, 0 4.6cqw #14b6a8, 0 9cqw 6cqw #020b18d9;
+}
+.pitch::before, .pitch::after, .pitch i {
+  content: "";
+  position: absolute;
+  border: .52cqw solid #bafff5;
+}
+.pitch::before {
+  inset: 6%;
+  background: linear-gradient(90deg, transparent 49.5%, #bafff5 49.5% 50.5%, transparent 50.5%);
+}
+.pitch::after { inset: 34% 40%; border-radius: 50%; }
+.pitch i { inset: 28% 78% 28% 6%; }
+.pitch i + i { left: 78%; right: 6%; }
+.ball {
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  width: 18cqw;
+  aspect-ratio: 1;
+  color: #08172e;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 13cqw 4cqw -3cqw #02232c99;
+  transform: rotate(18deg);
+}
+.ball svg { width: 100%; height: 100%; }
+.ball::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 30% 20%, #ffffffaa, transparent 36%, #09375b99 82%, #40fff2);
+}
+.chart {
+  position: absolute;
+  inset: 17% 24% 19%;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  transform: rotateY(-28deg) rotateZ(-5deg);
+  transform-style: preserve-3d;
+}
+.chart::before {
+  content: "";
+  position: absolute;
+  inset: 76% -15% -27%;
+  border-radius: 3cqw;
+  background: linear-gradient(135deg, #3349bd, #06134d);
+  border: .55cqw solid #7d98ff;
+  box-shadow: 0 3cqw #2134aa, 0 4cqw #5878ff, 0 9cqw 9cqw #02082fee;
+  transform: rotateX(62deg);
+}
+.chart i {
+  height: 24%;
+  width: 17%;
+  position: relative;
+  background: linear-gradient(110deg, #7b97ff, #405af7);
+  border-radius: 1cqw;
+  box-shadow: inset 0 0 1.2cqw #9ee5ff95, -1cqw .7cqw #14299373;
+  transform: skewY(9deg) translateZ(4cqw);
+}
+.chart i:nth-child(3) { height: 43%; }
+.chart i:nth-child(4) { height: 58%; }
+.chart i:nth-child(5) { height: 89%; background: linear-gradient(#74fdff, #0086e8); }
+.chart i::before {
+  content: "";
+  position: absolute;
+  inset: -1cqw 0 auto;
+  height: 2.5cqw;
+  border-radius: 1cqw;
+  background: #8eceff;
+}
+.chart i:last-child::before { background: #b9ffff; box-shadow: 0 0 4cqw #21ffff; }
+.chart svg {
+  position: absolute;
+  width: 68%;
+  height: 83%;
+  top: -26%;
+  left: 2%;
+  color: #a1fdff;
+  filter: drop-shadow(0 0 2cqw #00fbffb5);
+}
+.board {
+  position: absolute;
+  inset: 17% 20%;
+  display: flex;
+  align-items: stretch;
+  gap: 4%;
+  padding: 4%;
+  border: .65cqw solid #baadff;
+  border-radius: 4cqw;
+  transform: rotateX(12deg) rotateY(25deg) rotateZ(-6deg);
+  transform-style: preserve-3d;
+  background: linear-gradient(150deg, #9455e5, #3720a1);
+  box-shadow: -1cqw .7cqw #4024b1, -1.8cqw 1.4cqw #7141e9, -2.2cqw 2cqw #ac67fe, -4cqw 6cqw 9cqw #080426;
+}
+.board > div {
+  width: 31%;
+  padding: 3%;
+  border-radius: 2cqw;
+  background: #16095691;
+  transform-style: preserve-3d;
+}
+.board > div::before {
+  content: "";
+  display: block;
+  width: 60%;
+  height: 6%;
+  background: #ae9dfc;
+  border-radius: 1cqw;
+}
+.board i {
+  display: block;
+  height: 30%;
+  margin-top: 19%;
+  background: linear-gradient(140deg, #ebecff, #b4aafa);
+  border-radius: 1cqw;
+  box-shadow: 0 1cqw #7664da, 0 2cqw 3cqw #0e0259;
+  transform: translateZ(2cqw);
+}
+.board > div:nth-child(2) i + i {
+  background: linear-gradient(140deg, #b8ffff, #30c6ff);
+  transform: translate3d(58%, 14%, 7cqw) rotate(14deg);
+  box-shadow: 0 1cqw #2879bb, -1cqw 4cqw 4cqw #190d58cc;
+}
+.board svg {
+  position: absolute;
+  color: #b89aff;
+  fill: white;
+  width: 11cqw;
+  height: 11cqw;
+  bottom: -17%;
+  left: 63%;
+  filter: drop-shadow(-1cqw 2cqw 1cqw #0b003e80);
+  transform: translateZ(9cqw);
+}

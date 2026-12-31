@@ -3,141 +3,52 @@ import TextReveal from "@/components/animations/TextReveal"
 import MagneticLink from "@/components/animations/MagneticLink"
 import { FiMail, FiFacebook, FiSend, FiArrowUpRight, FiMapPin } from "react-icons/fi"
 import { SiTelegram, SiZalo } from "react-icons/si"
-import type { IconType } from "react-icons"
 import FadeIn from "@/components/animations/FadeIn"
 import { profile } from "@/data/profile"
 
-type Channel = {
-  id: string
-  label: string
-  value: string
-  href: string
-  icon: IconType
-  accent: string // tailwind text color class
-  ring: string // tailwind hover ring/border color class
-  glow: string // tailwind gradient color class for blob
-}
-
-const channels: Channel[] = [
-  {
-    id: "gmail",
-    label: "Gmail",
-    value: profile.email,
-    href: `mailto:${profile.email}`,
-    icon: FiMail,
-    accent: "text-red-400",
-    ring: "hover:border-red-400/50",
-    glow: "from-red-500/20",
-  },
-  {
-    id: "facebook",
-    label: "Facebook",
-    value: "Messenger / Profile",
-    href: profile.facebook,
-    icon: FiFacebook,
-    accent: "text-sky-400",
-    ring: "hover:border-sky-400/50",
-    glow: "from-sky-500/20",
-  },
-  {
-    id: "zalo",
-    label: "Zalo",
-    value: "Chat trực tiếp",
-    href: profile.zalo,
-    icon: SiZalo,
-    accent: "text-blue-400",
-    ring: "hover:border-blue-400/50",
-    glow: "from-blue-500/20",
-  },
-  {
-    id: "telegram",
-    label: "Telegram",
-    value: "Nhắn tin nhanh",
-    href: profile.telegram,
-    icon: SiTelegram,
-    accent: "text-cyan-400",
-    ring: "hover:border-cyan-400/50",
-    glow: "from-cyan-500/20",
-  },
+const channels = [
+  { label: "Gmail", value: profile.email, href: `mailto:${profile.email}`, icon: FiMail, color: "#ff929d" },
+  { label: "Facebook", value: "Messenger / Profile", href: profile.facebook, icon: FiFacebook, color: "#68aaff" },
+  { label: "Zalo", value: "Chat trực tiếp", href: profile.zalo, icon: SiZalo, color: "#7e98ff" },
+  { label: "Telegram", value: "Nhắn tin nhanh", href: profile.telegram, icon: SiTelegram, color: "#5ce1ff" },
 ]
 
 export default function ContactSection() {
   return (
-    <section id="contact" className="relative overflow-hidden py-24 sm:py-32">
-      <div className="section-divider absolute inset-x-0 top-0 h-px" />
-      {/* Decorative blobs */}
-      <div className="contact-ambient pointer-events-none absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-sky-500/10 blur-3xl" />
-      <div className="pointer-events-none absolute bottom-0 right-1/4 h-72 w-72 rounded-full bg-fuchsia-500/10 blur-3xl" />
-
-      <div className="container mx-auto px-6 lg:px-12">
-        <FadeIn className="mx-auto max-w-2xl text-center">
-          <p className="text-sm tracking-[0.3em] text-sky-400 uppercase">Get in touch</p>
-          <h2 className="mt-3 text-3xl font-bold sm:text-5xl">
+    <section id="contact" className="portfolio-section overflow-hidden">
+      <div className="page-width grid items-center gap-12 lg:grid-cols-[.75fr_1fr]">
+        <FadeIn>
+          <p className="section-label">Get in touch</p>
+          <h2 className="section-title">
             <TextReveal text="Cùng kết nối nhé!" />
           </h2>
-          <FadeIn delay={0.12} y={12}>
-            <p className="mt-4 text-zinc-400">
-              Muốn hợp tác, trao đổi công nghệ hay chỉ đơn giản là chào hỏi? Chọn kênh bạn thấy thuận tiện — mình sẽ
-              phản hồi sớm nhất có thể.
-            </p>
-            <p className="mt-4 inline-flex items-center gap-2 text-sm text-zinc-500">
-              <FiMapPin className="text-sky-400" /> {profile.location}
-            </p>
-          </FadeIn>
+          <p className="mt-5 max-w-md leading-relaxed text-[var(--muted)]">
+            Muốn hợp tác, trao đổi công nghệ hay chỉ đơn giản là chào hỏi? Chọn kênh bạn thấy thuận tiện nhé.
+          </p>
+          <p className="mt-4 flex items-center gap-2 text-sm text-slate-300">
+            <FiMapPin className="text-sky-400" /> {profile.location}
+          </p>
+          <MagneticLink href={`mailto:${profile.email}`} className="button-primary group mt-8">
+            <FiSend className="action-icon" /> Gửi email ngay
+          </MagneticLink>
         </FadeIn>
-
-        <ScrollReveal className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-5 sm:grid-cols-2" stagger={0.09}>
-          {channels.map((c) => (
-            <StaggerItem key={c.id}>
-              <ChannelCard channel={c} />
+        <ScrollReveal className="grid gap-5 sm:grid-cols-2" stagger={0.08}>
+          {channels.map(({ label, value, href, color, icon: Icon }) => (
+            <StaggerItem key={label}>
+              <a href={href} target="_blank" rel="noreferrer" aria-label={label}
+                className="surface channel group flex items-center gap-4 p-5 sm:flex-col sm:items-start sm:p-6"
+                style={{ color }}>
+                <span className="contact-icon"><Icon size={26} /></span>
+                <div className="min-w-0 flex-1 sm:max-w-full">
+                  <p className="text-lg font-semibold tracking-tight text-white">{label}</p>
+                  <p className="mt-0.5 break-words text-sm text-[var(--muted)]">{value}</p>
+                </div>
+                <FiArrowUpRight className="action-icon shrink-0 sm:absolute sm:top-6 sm:right-6" size={20} />
+              </a>
             </StaggerItem>
           ))}
         </ScrollReveal>
-
-        <FadeIn delay={0.2} className="mx-auto mt-12 max-w-md text-center">
-          <MagneticLink
-            href={`mailto:${profile.email}`}
-            className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-medium text-zinc-200 transition hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-sky-300"
-          >
-            <FiSend className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            Gửi email ngay
-          </MagneticLink>
-        </FadeIn>
       </div>
     </section>
-  )
-}
-
-function ChannelCard({ channel }: { channel: Channel }) {
-  const Icon = channel.icon
-  return (
-    <a
-      href={channel.href}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={channel.label}
-      className={`depth-card group relative flex items-center gap-5 overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/50 p-5 backdrop-blur transition ${channel.ring}`}
-    >
-      {/* Hover gradient glow */}
-      <div
-        className={`pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br ${channel.glow} via-transparent to-transparent opacity-0 transition duration-500 group-hover:opacity-100`}
-      />
-
-      <div
-        className={`contact-icon flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-zinc-950/60 ${channel.accent}`}
-      >
-        <Icon size={26} />
-      </div>
-
-      <div className="min-w-0 flex-1">
-        <p className="text-xs tracking-widest text-zinc-500 uppercase">{channel.label}</p>
-        <p className="mt-1 truncate text-sm font-medium text-zinc-100">{channel.value}</p>
-      </div>
-
-      <FiArrowUpRight
-        className={`shrink-0 text-zinc-500 transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${channel.accent.replace("text-", "group-hover:text-")}`}
-        size={20}
-      />
-    </a>
   )
 }
