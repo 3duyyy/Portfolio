@@ -4,6 +4,7 @@ import "./globals.css"
 import Navbar from "@/components/ui/Navbar"
 import Footer from "@/components/ui/Footer"
 import MotionProvider from "@/components/animations/MotionProvider"
+import AmbientEffects from "@/components/animations/AmbientEffects"
 import { currentJob, profile } from "@/data/profile"
 
 const inter = Inter({
@@ -40,6 +41,7 @@ export default function RootLayout({
     <html lang="vi" className={`${inter.variable} h-full`}>
       <body className="relative flex min-h-full flex-col antialiased">
         <MotionProvider>
+          <AmbientEffects />
           <a href="#main-content" className="skip-link">
             Bỏ qua điều hướng
           </a>

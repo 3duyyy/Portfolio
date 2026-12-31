@@ -16,7 +16,7 @@ export default function ExperienceSection() {
     <section id="experience" className="portfolio-section">
       <div className="page-width grid items-start gap-12 lg:grid-cols-[.8fr_1.2fr]">
         <div className="lg:sticky lg:top-36">
-          <SectionHeading label="Timeline" title="Kinh nghiệm & học tập" />
+          <SectionHeading label="Timeline" title="Kinh nghiệm làm việc" />
           <div className="planet-scene" aria-hidden>
             <div className="planet"><i /></div>
           </div>
@@ -51,7 +51,11 @@ function ExperienceItem({ experience }: { experience: Experience }) {
         <p className="text-xs font-medium tracking-widest text-sky-300 uppercase">{experience.period}</p>
         <h3 className="mt-2 text-lg font-semibold sm:text-xl">{experience.role}</h3>
         <p className="timeline-company mt-1 text-sm font-medium text-slate-300">{experience.company}</p>
-        <p className="mt-3 text-[15px] leading-relaxed text-[var(--muted)]">{experience.description}</p>
+        <ul className="mt-4 list-disc space-y-2 pl-4 text-[15px] leading-relaxed text-[var(--muted)] marker:text-sky-400">
+          {experience.highlights.map((highlight) => (
+            <li key={highlight}>{highlight}</li>
+          ))}
+        </ul>
       </FadeIn>
     </div>
   )

@@ -75,6 +75,20 @@ test("reduced motion keeps content visible, disables WebGL and reacts to prefere
   await expect(page.locator("canvas")).toHaveCount(0)
 })
 
+test("ambient effects follow the mouse and honor motion preferences", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/")
+  await expect(page.locator(".snowflake")).toHaveCount(48)
+  await expect(page.locator(".cursor-effects")).toHaveCount(1)
+
+  await page.mouse.move(420, 280)
+  await expect(page.locator(".cursor-ring")).toHaveAttribute("data-visible", "true")
+
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await expect(page.locator(".snow-field")).toHaveCount(0)
+  await expect(page.locator(".cursor-effects")).toHaveCount(0)
+})
+
 test("touch devices do not tilt cards or move magnetic links", async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
   const page = await context.newPage()
